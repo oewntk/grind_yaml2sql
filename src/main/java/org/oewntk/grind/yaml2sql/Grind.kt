@@ -39,7 +39,6 @@ object Grind {
         val out by parser.argument(       ArgType.String,                                                description = "Output dir or file")
         val compat by parser.option(      ArgType.Boolean, shortName = "c",  fullName = "compat",        description = "Compat schema")              .default(false)
         val inverses by parser.option(    ArgType.Boolean, shortName = "r",  fullName = "inverses",      description = "Generate inverse relations") .default(false)
-        val skipInverses by parser.option(ArgType.Boolean, shortName = "ni", fullName = "skip inverses", description = "Skip inverse relations")     .default(false)
         val doNotThrow by parser.option(  ArgType.Boolean, shortName = "nt", fullName = "no_throw",      description = "Do not throw")               .default(false)
         val verbose by parser.option(     ArgType.Boolean, shortName = "v",  fullName = "verbose",       description = "Verbose output")             .default(false)
 
@@ -83,7 +82,7 @@ object Grind {
 
         // Consume model
         progress("before model is consumed", startTime, verbose = verbose)
-        ModelConsumer(outDir, compatSchema = compat, skipInverses = skipInverses, verbose = verbose).accept(model!!)
+        ModelConsumer(outDir, compatSchema = compat, verbose = verbose).accept(model!!)
         progress("after model is consumed", startTime, verbose = verbose)
 
         // End
