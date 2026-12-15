@@ -39,8 +39,8 @@ function to_temp()
 function fast()
 {
 	local sqlfile="$1" # can be or include *
-	local base="$(basename "${sqlfile}")"
-	local sqlfile2="${tempdir}/${base}"
+	base="$(basename "${sqlfile}")"
+	sqlfile2="${tempdir}/${base}"
   printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat ${sqlfile})" "${commit}" "${pragmas_default}"
 }
 

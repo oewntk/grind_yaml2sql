@@ -6,13 +6,7 @@
 
 set -e
 
-export R='\u001b[31m'
-export G='\u001b[32m'
-export B='\u001b[34m'
-export Y='\u001b[33m'
-export M='\u001b[35m'
-export C='\u001b[36m'
-export Z='\u001b[0m'
+source define_colors.sh
 
 if [ "$1" == "-compat" ]; then
   compatswitch="-compat"
@@ -36,7 +30,7 @@ if [ ! -e "${jar}" ]; then
     echo "Non existing uber jar" >&2
     exit 1
     fi
-  ln -s "target/${jar}"
+  ln -s "target/${jar}" .
   fi
 if [ ! -e "${jar}" ]; then
   echo "Non existing uber jar" >&2
@@ -45,16 +39,17 @@ if [ ! -e "${jar}" ]; then
 if [ "$*" != "" ]; then
   indir="$1"
   [ "$#" -eq 0 ] || shift
-  for sql in $*; do
-    base=$(basename ${sql})
+  for sql in "$@"; do
+    base=$(basename "${sql}")
+    echo "${base}"
     java -ea -cp "${jar}" org.oewntk.sql.out.SchemaGenerator ${compatswitch} ${m} "${outdir}" "${indir}" "${sql}"
   done
 else
-  echo -e "${C}$(readlink -f ${outdir})${Z}"
+  echo -e "${C}$(readlink -f "${outdir}")${Z}"
   for db in mysql sqlite; do
     for type in create index reference views; do
       echo -e "${M}${db}/${type}${Z}"
-      java -ea -cp "${jar}" org.oewntk.sql.out.SchemaGenerator ${compatswitch} ${m} "${outdir}/${db}/${type}" "${db}/${type}" $*
+      java -ea -cp "${jar}" org.oewntk.sql.out.SchemaGenerator ${compatswitch} ${m} "${outdir}/${db}/${type}" "${db}/${type}" "$@"
     done
   done
 fi

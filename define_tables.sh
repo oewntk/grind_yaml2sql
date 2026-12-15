@@ -27,4 +27,4 @@ senses_adjpositions
 senses_vframes
 senses_vtemplates
 "
-echo ${tables}
+echo "${tables}"

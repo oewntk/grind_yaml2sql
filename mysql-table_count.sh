@@ -18,13 +18,13 @@ function getcredentials()
 {
   >&2 echo "This requires mysql_config_editor."
   profiles=`mysql_config_editor print --all | grep '\[.*\]'`
-  if [ ! -z "${profiles}" ]; then
+  if [ -n "${profiles}" ]; then
     >&2 echo "Existing profiles recorded by mysql_config_editor:"
     >&2 echo "${profiles}"
   fi
 
   # read profile
-  read -p "Enter database user profile: " dbprofile
+  read -r -p "Enter database user profile: " dbprofile
   if [ -z "${dbprofile}" ]; then
     echo "Define ${dbtype} user profile"
     exit 1
@@ -33,7 +33,7 @@ function getcredentials()
   if ! echo "${profiles}" | grep -q "\[${dbprofile}\]"; then
 
     # read user
-    read -p "Enter database user: " dbuser
+    read -r -p "Enter database user: " dbuser
     if [ -z "${dbuser}" ]; then
       echo "Define ${dbtype} user"
       exit 1
@@ -41,7 +41,7 @@ function getcredentials()
 
     # editor
     >&2 echo "Passing data to mysql_config_editor (password will be obfuscated ~/.mylogin.cnf)"
-    mysql_config_editor set --login-path=${dbprofile} --host=localhost --user=${dbuser} --password
+    mysql_config_editor set --login-path="${dbprofile}" --host=localhost --user="${dbuser}" --password
 
   fi
 
@@ -57,12 +57,13 @@ function process()
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
-	local base="$(basename "${sqlfile}")"
+	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	mysql ${creds} "${db}" < "${sqlfile}"
 }
 
-export creds=`getcredentials`
+export cread
+creds="$(getcredentials)"
 echo "${db}"
-process mysql-table_count.sql > ${db}.csv
+process mysql-table_count.sql > "${db}".csv
 

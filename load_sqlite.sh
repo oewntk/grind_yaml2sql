@@ -10,13 +10,7 @@ source ../define_build.sh
 
 # C O L O R S
 
-export R='\u001b[31m'
-export G='\u001b[32m'
-export B='\u001b[34m'
-export Y='\u001b[33m'
-export M='\u001b[35m'
-export C='\u001b[36m'
-export Z='\u001b[0m'
+source define_colors.sh
 
 # F I L E S
 
@@ -32,14 +26,14 @@ echo -e "${M}yaml2sql/sql${Z}"
 
 rm -fR temp-sqlite
 mkdir -p temp-sqlite
-unzip oewn-${TAG}-sqlite-${BUILD}.zip -d temp-sqlite
+unzip oewn-"${TAG}"-sqlite-"${BUILD}".zip -d temp-sqlite
 
 pushd temp-sqlite >/dev/null
   sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh 
   chmod +x restore-sqlite.sh
-  ./restore-sqlite.sh -y -d ${sqlite}
+  ./restore-sqlite.sh -y -d "${sqlite}"
 
-  zip ${sqlitezip} ${sqlite}
+  zip "${sqlitezip}" "${sqlite}"
 
   mv "${sqlite}" ../
   mv "${sqlitezip}" ../
