@@ -4,7 +4,7 @@
 # Copyright (c) 2021-2024. Bernard Bou.
 #
 
-set -e
+set -Eeo pipefail
 
 pragmas_quick="PRAGMA synchronous=OFF;
 PRAGMA count_changes=OFF;
